@@ -16,9 +16,13 @@ jobs:
         run: node scripts/validate_payload.js --self-test
       - name: usage exit codes
         run: |
-          node scripts/asar_inspect.js; test $? -eq 2
-          node scripts/bundle_scan.js; test $? -eq 2
-          node scripts/cdp_eval.js; test $? -eq 2
+          set +e
+          rc=0
+          node scripts/asar_inspect.js; test $? -eq 2 || rc=1
+          node scripts/bundle_scan.js; test $? -eq 2 || rc=1
+          node scripts/cdp_eval.js; test $? -eq 2 || rc=1
+          node scripts/validate_payload.js; test $? -eq 2 || rc=1
+          exit $rc
       - name: no comments in code
         run: |
           if grep -rnE "(^|[^:])//[^/]" scripts/*.js; then exit 1; fi
