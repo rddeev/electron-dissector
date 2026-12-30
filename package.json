@@ -1,0 +1,22 @@
+{
+  "name": "electron-dissector",
+  "version": "0.1.0",
+  "description": "Agent skill for dissecting packaged Electron applications: ASAR inspection, bundle scanning, IPC cataloging, runtime tracing.",
+  "license": "MIT",
+  "private": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "check": "node scripts/asar_inspect.js 2>/dev/null || node scripts/asar_inspect.js; node scripts/validate_payload.js --self-test",
+    "selftest": "node scripts/validate_payload.js --self-test"
+  },
+  "keywords": [
+    "agent-skills",
+    "electron",
+    "asar",
+    "reverse-engineering",
+    "devtools",
+    "cdp"
+  ]
+}

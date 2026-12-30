@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: self-test
+        run: node scripts/validate_payload.js --self-test
+      - name: usage exit codes
+        run: |
+          node scripts/asar_inspect.js; test $? -eq 2
+          node scripts/bundle_scan.js; test $? -eq 2
+          node scripts/cdp_eval.js; test $? -eq 2
+      - name: no comments in code
+        run: |
+          if grep -rnE "(^|[^:])//[^/]" scripts/*.js; then exit 1; fi
+          if grep -rn "/\*" scripts/*.js; then exit 1; fi
